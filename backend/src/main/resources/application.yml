@@ -1,0 +1,41 @@
+server:
+  port: 8080
+  servlet:
+    session:
+      cookie:
+        name: RZSESSION
+        http-only: true
+        same-site: lax
+
+spring:
+  application:
+    name: rz-train-backend
+  sql:
+    init:
+      mode: always
+  datasource:
+    url: jdbc:mysql://db:3306/rz_train?useUnicode=true&characterEncoding=utf8&connectionCollation=utf8mb4_unicode_ci&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+  jpa:
+    defer-datasource-initialization: true
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+    show-sql: false
+  flyway:
+    enabled: false
+  jackson:
+    time-zone: Asia/Shanghai
+    serialization:
+      write-dates-as-timestamps: false
+
+logging:
+  level:
+    root: INFO
+    com.rztrain: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%thread] %logger{36} - %msg%n"
